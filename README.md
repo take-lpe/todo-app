@@ -1,16 +1,18 @@
-# React + Vite
+1.Todoアプリ
+Reactの学習目的で作成したTodoアプリです。
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+2.使用技術
+React
+Vite
+Tailwind CSS
+framer-motion（ドラッグ&ドロップ）
 
-Currently, two official plugins are available:
+3.機能
+タスクの追加・削除・完了切り替え
+ドラッグ&ドロップで並び替え
+LocalStorageにデータ保存
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+4.工夫した点
+カスタムフック（useTodos）にロジックを切り出し、UIとロジックの分離を意識。
+framer-motionのReorder.Groupを使ったドラッグ&ドロップを実装。
+useStateの初期化関数でLocalStorageの読み込みを初回のみ実行するようにした。
