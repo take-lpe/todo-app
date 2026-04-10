@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
+import type { Todo } from "./type";
 
 export const useTodos = () => {
-  const [todos, setTodos] = useState(() => {
-    const saveTodos = JSON.parse(localStorage.getItem("todos"));
+  const [todos, setTodos] = useState<Todo[]>(() => {
+    const saveTodos = JSON.parse(localStorage.getItem("todos") ?? "[]");
     if (saveTodos && saveTodos.length > 0) {
       return saveTodos;
     } else {
-      return [{ id: 0, text: "仮タスク1", completed: false }];
+      return [{ id: crypto.randomUUID(), text: "仮タスク1", completed: false }];
     }
   });
 
@@ -16,7 +17,7 @@ export const useTodos = () => {
     localStorage.setItem("todos", JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (e) => {
+  const addTodo = (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!inputTodo) return;
@@ -31,12 +32,12 @@ export const useTodos = () => {
     setInputTodo("");
   };
 
-  const deleteTodoBtn = (id) => {
+  const deleteTodoBtn = (id: string) => {
     const result = todos.filter((todo) => todo.id !== id);
     setTodos(result);
   };
 
-  const toggleTodoCompleted = (id) => {
+  const toggleTodoCompleted = (id: string) => {
     const result = todos.map((todo) => {
       if (todo.id === id) {
         return { ...todo, completed: !todo.completed };
@@ -45,7 +46,7 @@ export const useTodos = () => {
     });
 
     const sortedResult = [...result].sort((a, b) => {
-      return a.completed - b.completed;
+      return Number(a.completed) - Number(b.completed);
     });
 
     setTodos(sortedResult);

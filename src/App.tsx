@@ -1,5 +1,6 @@
 import { useTodos } from "./useTodos";
 import { Reorder } from "framer-motion";
+import  type { Todo } from "./type";
 
 export const App = () => {
   const {
@@ -30,7 +31,7 @@ export const App = () => {
         </button>
       </form>
       <Reorder.Group axis="y" values={todos} onReorder={setTodos}>
-        {todos.map((todo) => (
+        {todos.map((todo: Todo) => (
           <Reorder.Item
             key={todo.id}
             value={todo}
