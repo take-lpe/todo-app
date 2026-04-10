@@ -4,6 +4,7 @@ Reactの学習目的で作成したTodoアプリです。
 React<br>
 Vite<br>
 Tailwind CSS<br>
+TypeScript<br>
 framer-motion（ドラッグ&ドロップ）
 
 # 機能
